@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The site is a single static page in public/index.html for now.
+  async rewrites() {
+    return [{ source: "/", destination: "/index.html" }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
